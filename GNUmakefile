@@ -20,7 +20,7 @@ ifneq ($(filter-out distclean,$(GOALS)),)
 endif
 
 # Default user QEMU flags. These are appended to the QEMU command calls.
-QEMUFLAGS := -m 2G
+QEMUFLAGS := -m 2G -serial stdio
 
 # User controllable QEMU accelerators. KVM is used if the host has it, and
 # otherwise QEMU emulates a CPU ("falling back to tcg"), as it always does if

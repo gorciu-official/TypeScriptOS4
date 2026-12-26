@@ -30,7 +30,6 @@ jsval jsos_intrinsic_print(jsval value) {
     } else {
         serial_write("(a line too long to print)", 26);
     }
-    serial_write("\n", 1);
     return JS_UNDEFINED;
 }
 

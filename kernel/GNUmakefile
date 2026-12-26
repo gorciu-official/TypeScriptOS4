@@ -114,7 +114,7 @@ override CFLAGS += \
 # Internal C preprocessor flags that should not be changed by the user.
 override CPPFLAGS := \
     -nostdinc \
-    -I src/env \
+    -I src/internal/env \
     -I deps/jsc-freestnd-env/src \
     -I deps/limine-protocol/include \
     -isystem deps/freestanding-c-hdrs/include \
@@ -289,9 +289,9 @@ endif
 # Use "find" to glob all *.c, *.S, and *.asm files in the tree
 # (except the src/arch/* directories, as those are gonna be added
 # in the next step), and those of the runtime of compiled TypeScript.
-override SRCFILES := $(shell find -L src deps/jsc-freestnd-env/src deps/freestanding-lgrt/src -type f ! -path 'src/arch/*' 2>/dev/null | LC_ALL=C sort)
+override SRCFILES := $(shell find -L src deps/jsc-freestnd-env/src deps/freestanding-lgrt/src -type f ! -path 'src/internal/arch/*' 2>/dev/null | LC_ALL=C sort)
 # Add architecture specific files, if they exist.
-override SRCFILES += $(shell find -L src/arch/$(ARCH) -type f 2>/dev/null | LC_ALL=C sort)
+override SRCFILES += $(shell find -L src/internal/arch/$(ARCH) -type f 2>/dev/null | LC_ALL=C sort)
 # Obtain the object and header dependencies file names.
 override CFILES := $(filter %.c,$(SRCFILES))
 override ASFILES := $(filter %.S,$(SRCFILES))
@@ -349,7 +349,7 @@ obj-$(ARCH)/main.js: $(TSFILES) tsconfig.json GNUmakefile obj-$(ARCH)/TSFILES no
 	node_modules/.bin/tsc -p .
 	node_modules/.bin/esbuild src/main.ts --bundle --format=esm --platform=neutral \
 		--main-fields=module,main --target=es2022 --external:jsos:intrinsics --sourcemap \
-		--alias:arch=./src/arch/$(ARCH)/arch.ts \
+		--alias:arch=./src/internal/arch/$(ARCH)/arch.ts \
 		--log-level=warning --outfile=$@
 
 # JavaScript to C.
